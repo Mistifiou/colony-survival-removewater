@@ -3,3 +3,4 @@ obj/
 *.user
 Directory.Build.props
 .vs/
+*.zip
