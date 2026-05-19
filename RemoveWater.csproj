@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>RemoveWater</AssemblyName>
+    <RootNamespace>RemoveWater</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <Target Name="CheckGameDir" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(CSGameDir)' == ''"
+           Text="CSGameDir is not defined. Copy Directory.Build.props.example to Directory.Build.props and set the correct path." />
+    <Error Condition="!Exists('$(CSGameDir)\Assembly-CSharp.dll')"
+           Text="Assembly-CSharp.dll not found at '$(CSGameDir)'. Check the CSGameDir path in your Directory.Build.props." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(CSGameDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(CSGameDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(CSGameDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Collections" />
+  </ItemGroup>
+</Project>

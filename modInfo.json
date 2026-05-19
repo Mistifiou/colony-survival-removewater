@@ -1,0 +1,11 @@
+[
+  {
+    "name": "RemoveWater",
+    "version": "0.1.0",
+    "description": "Adds a //removewater chat command that clears water blocks inside the active colony's banner influence zone.",
+    "enableddefault": true,
+    "dllpath": "RemoveWater.dll",
+    "marksgamemodded": true,
+    "compatibleversions": ["0.9.0"]
+  }
+]
